@@ -15,6 +15,7 @@ publicado, medido pelo que o repositório já roda.
 | Correção do conteúdo | Gate de frescor (`scripts/frescor_check.py`) com validade de 30 dias da fonte da regra; vencida, o CI reprova | 100% dos deploys com fonte dentro da validade |
 | Peso e velocidade | `scripts/perf_budget.py`: demo total em gzip até 60.000 bytes e núcleo com p95 até 50 ms em 200 amostras | 100% dos deploys dentro do teto |
 | Qualidade do deploy | CI e workflow de Pages verdes no HEAD publicado, incluindo testes, fuzz e console silencioso | Nenhum deploy com CI vermelho |
+| RTO de rollback | Drill exercitado `scripts/drill_rollback.py` no CI (job `drill-rollback`): falha injetada, detecção pelo health-check e republicação do artefato anterior, com registro em `docs/DRILL-ROLLBACK.md` | Mecanismo de retorno em até 60 segundos da detecção à página saudável |
 
 ## Orçamento de erro
 
@@ -33,5 +34,5 @@ demo respondeu naquela hora, não mede latência de usuário real nem
 cobre queda entre duas verificações. A biblioteca e a CLI locais não
 entram no orçamento de disponibilidade: rodam na máquina de quem usa,
 e o compromisso delas é o contrato provado na suíte. O drill de
-rollback exercitado com RTO medido segue aberto nomeado em
-`docs/ESPECIALISTAS.md` (ESP-10 PARCIAL até o drill).
+rollback foi exercitado em 21/12/2026 com RTO medido e roda no CI a
+cada push; registro em `docs/DRILL-ROLLBACK.md`.
