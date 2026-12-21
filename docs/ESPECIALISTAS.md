@@ -37,11 +37,15 @@ pulado.
 - ESP-09 IoT/embarcado: N/A. Sem firmware nem hardware.
 - ESP-10 Cloud/DevOps/SRE: PASSA. Pages com uptime horário, SLO,
   rollback e runbook em `docs/`, workflows por SHA com actions.lock.
-- ESP-11 Segurança ofensiva: PASSA. DAST ZAP contra a demo com gate
-  de alerta alto e regras justificadas, fuzz de 6000 entradas.
-- ESP-12 Segurança defensiva/AppSec: PASSA. CodeQL, pip-audit,
-  revisão de dependências bloqueante, Dependabot com cooldown de 7
-  dias e secret scanning com push protection no repositório.
+- ESP-11 Segurança ofensiva: PASSA. DAST ZAP contra a demo com
+  `fail_action: true`, gate de alerta alto e regras justificadas,
+  fuzz de 6000 entradas (passada ESP-08 a ESP-14 de 21/12/2026,
+  13:30).
+- ESP-12 Segurança defensiva/AppSec: PASSA. CodeQL e Semgrep como
+  segunda SAST que reprova em severidade ERROR (job `semgrep` no CI,
+  21/12/2026, 13:30), pip-audit, revisão de dependências bloqueante,
+  Dependabot com cooldown de 7 dias e secret scanning com push
+  protection no repositório.
 - ESP-13 Privacidade/LGPD/governança de IA: PASSA. Sem coleta e sem
   dado pessoal persistido, auditoria só com rota, status e duração,
   `PRIVACY.md`.

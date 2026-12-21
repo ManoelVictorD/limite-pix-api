@@ -25,7 +25,7 @@ jobs:
           target: https://manoelvictord.github.io/limite-pix-api/
           rules_file_name: .zap/rules.tsv
           artifact_name: zap-baseline-report
-          fail_action: false
+          fail_action: true
       - name: Reprovar somente alerta alto novo
         run: |
           if grep -q 'FAIL-NEW: [1-9]' report_md.md 2>/dev/null; then
