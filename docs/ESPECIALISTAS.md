@@ -35,8 +35,12 @@ pulado.
 - ESP-08 Desktop: N/A. Sem aplicativo desktop; API, CLI e demo web
   cobrem a superfície.
 - ESP-09 IoT/embarcado: N/A. Sem firmware nem hardware.
-- ESP-10 Cloud/DevOps/SRE: PASSA. Pages com uptime horário, SLO,
-  rollback e runbook em `docs/`, workflows por SHA com actions.lock.
+- ESP-10 Cloud/DevOps/SRE: PARCIAL. Pages com uptime horário, SLO com
+  alvo numérico e orçamento de erro em `docs/SLO.md` (correção de
+  2026-12-21 pós-verificação cética), rollback e runbook em `docs/`,
+  workflows por SHA com actions.lock. Drill de rollback exercitado
+  com RTO medido segue aberto nomeado; dono: passadas ESP-10 dos
+  especialistas; prazo do drill: 2026-12-28.
 - ESP-11 Segurança ofensiva: PASSA. DAST ZAP contra a demo com
   `fail_action: true`, gate de alerta alto e regras justificadas,
   fuzz de 6000 entradas (passada ESP-08 a ESP-14 de 21/12/2026,
