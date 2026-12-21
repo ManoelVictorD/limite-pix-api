@@ -1,0 +1,11 @@
+name: Melhoria
+description: Nova capacidade ou integração
+title: "[melhoria] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: dor
+    attributes:
+      label: Dor real que resolve
+    validations:
+      required: true

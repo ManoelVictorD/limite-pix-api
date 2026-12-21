@@ -1,0 +1,9 @@
+{
+  "tipo_conta": "pj_nao_autorizada",
+  "teto_centavos": 3000000,
+  "disponivel_agora_centavos": 1500000,
+  "retido_centavos": 1500000,
+  "proxima_liberacao": "2027-03-08T06:00:00-03:00",
+  "total_creditos_centavos": 4500000,
+  "total_pagamentos_centavos": 2000000
+}

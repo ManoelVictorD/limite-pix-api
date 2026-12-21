@@ -1,0 +1,18 @@
+name: Erro de cálculo ou de regra
+description: Resultado divergente da Resolução BCB nº 639 ou defeito da API
+title: "[erro] "
+labels: [bug]
+body:
+  - type: textarea
+    id: caso
+    attributes:
+      label: Caso concreto
+      description: Tipo de conta, créditos com horário, pagamentos e referência. Sem dado pessoal nem número de conta.
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado e fonte
+    validations:
+      required: true

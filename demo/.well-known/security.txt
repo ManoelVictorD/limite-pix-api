@@ -1,0 +1,4 @@
+Contact: https://github.com/ManoelVictorD/limite-pix-api/security/advisories/new
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: pt, en
+Canonical: https://manoelvictord.github.io/limite-pix-api/.well-known/security.txt

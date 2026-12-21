@@ -1,0 +1,35 @@
+{
+  "break": 100,
+  "mutantes": [
+    {
+      "nome": "teto-pessoa-natural-menor",
+      "arquivo": "src/limite_pix_api/core/calculo.py",
+      "de": "TETO_PESSOA_NATURAL_CENTAVOS = 700_000",
+      "para": "TETO_PESSOA_NATURAL_CENTAVOS = 600_000"
+    },
+    {
+      "nome": "noite-comeca-21h",
+      "arquivo": "src/limite_pix_api/core/calendario.py",
+      "de": "HORA_INICIO_NOTURNO = time(20, 0)",
+      "para": "HORA_INICIO_NOTURNO = time(21, 0)"
+    },
+    {
+      "nome": "retido-um-centavo-menor",
+      "arquivo": "src/limite_pix_api/core/calculo.py",
+      "de": "retido_janela = max(grupo.creditos_centavos - teto, 0)",
+      "para": "retido_janela = max(grupo.creditos_centavos - teto - 1, 0)"
+    },
+    {
+      "nome": "liberacao-as-7h",
+      "arquivo": "src/limite_pix_api/core/calendario.py",
+      "de": "HORA_LIBERACAO = time(6, 0)",
+      "para": "HORA_LIBERACAO = time(7, 0)"
+    },
+    {
+      "nome": "saldo-anterior-ignorado",
+      "arquivo": "src/limite_pix_api/core/calculo.py",
+      "de": "disponivel = entrada.saldo_anterior_centavos + total_creditos",
+      "para": "disponivel = total_creditos"
+    }
+  ]
+}

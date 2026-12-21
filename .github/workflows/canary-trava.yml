@@ -1,0 +1,24 @@
+name: Canary trava
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  canario:
+    name: canary-trava
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Canário presente e idêntico, sem acessar a URL
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          padrao = re.compile(r"https://canarytokens\.(?:org|com)/[^\s)]+")
+          readme = padrao.findall(Path("README.md").read_text(encoding="utf-8"))
+          ameacas = padrao.findall(Path("THREAT-MODEL.md").read_text(encoding="utf-8"))
+          assert len(readme) == 1 and readme == ameacas, (readme, ameacas)
+          print("canário plantado e idêntico no README e no THREAT-MODEL; URL não acessada")
+          PY

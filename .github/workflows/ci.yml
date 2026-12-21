@@ -1,0 +1,76 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  qualidade:
+    name: qualidade
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependências
+        run: pip install -r requirements-dev.txt && pip install -e .
+      - name: Lint e formatação
+        run: ruff check . && ruff format --check src tests scripts fuzz
+      - name: Tipos
+        run: mypy src
+      - name: Testes com cobertura
+        run: coverage run -m pytest -q && coverage report
+      - name: Mutação dirigida
+        run: python scripts/mutation_check.py
+      - name: Fuzz do parser
+        run: python fuzz/fuzz_target.py
+      - name: Orçamento de performance
+        run: python scripts/perf_budget.py
+      - name: Frescor dos dados
+        run: python scripts/frescor_check.py
+  visual:
+    name: visual
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependências
+        run: |
+          pip install -r requirements-dev.txt
+          npm ci --prefix tools-axe
+          python -m playwright install --with-deps chromium
+      - name: QA visual, axe e console
+        run: python scripts/qa_visual.py
+      - name: Guardar capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-visual
+          path: reports/qa-visual
+          if-no-files-found: ignore
+  dependencias:
+    name: dependencias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Auditar dependências Python
+        run: pip install pip-audit==2.10.1 && pip-audit -r requirements.txt

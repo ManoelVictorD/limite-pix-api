@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>limite-pix-api: quanto do Pix da noite dá para usar agora</title>
+<meta name="description" content="Calcula disponível, retido e liberação do dinheiro recebido à noite, no fim de semana e em feriado, pela Resolução BCB nº 639, de 18/12/2026.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="pular" href="#calculadora">Pular para a calculadora</a>
+<header class="topo">
+  <p class="selo">Resolução BCB nº 639, de 18/12/2026</p>
+  <h1>Recebeu Pix à noite?<br>Quanto dá para usar agora?</h1>
+  <p class="lede">Desde 01/03/2027, o dinheiro que entra das 20h às 6h, no fim de semana ou em feriado só pode ser usado até <strong>R$ 7 mil</strong> para pessoa física e <strong>R$ 30 mil</strong> para empresa não autorizada pelo Banco Central. O excedente libera às <strong>6h do primeiro dia útil seguinte</strong>. O saldo que já estava na conta não entra na conta do teto.</p>
+</header>
+
+<main id="calculadora" class="grade">
+  <section class="talao" aria-labelledby="titulo-talao">
+    <h2 id="titulo-talao">Talão de conferência</h2>
+    <div class="atalhos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="sexta">Sexta 21h, R$ 10 mil</button>
+      <button type="button" data-exemplo="loja">Loja no sábado, R$ 45 mil</button>
+      <button type="button" data-exemplo="feriado">Feriado na quarta</button>
+    </div>
+    <form id="formulario" novalidate>
+      <label for="tipo-conta">Tipo de conta</label>
+      <select id="tipo-conta" name="tipo-conta">
+        <option value="pessoa_natural">Pessoa física (inclusive MEI e empresário individual)</option>
+        <option value="pj_nao_autorizada">Empresa não autorizada pelo Banco Central</option>
+        <option value="pj_autorizada">Instituição autorizada pelo Banco Central</option>
+      </select>
+
+      <label for="saldo-anterior">Saldo que já existia antes da janela (R$)</label>
+      <input id="saldo-anterior" name="saldo-anterior" inputmode="decimal" value="1000" autocomplete="off">
+
+      <fieldset>
+        <legend>Dinheiro recebido (créditos)</legend>
+        <div id="creditos"></div>
+        <button type="button" id="adicionar-credito" class="secundario">Adicionar outro crédito</button>
+      </fieldset>
+
+      <label for="pagamentos">Pagamentos já comandados na janela (R$)</label>
+      <input id="pagamentos" name="pagamentos" inputmode="decimal" value="0" autocomplete="off">
+      <p class="ajuda">Inclusive pagamento agendado para executar na janela: ele consome o teto.</p>
+
+      <label for="referencia">Conferir em (data e hora de Brasília)</label>
+      <input id="referencia" name="referencia" type="datetime-local" value="2027-03-06T10:00">
+
+      <label class="caixa" for="adesao">
+        <input id="adesao" name="adesao" type="checkbox">
+        <span>Adesão antecipada declarada (janeiro e fevereiro de 2027)</span>
+      </label>
+
+      <p id="erro" class="erro" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <section class="resultado" aria-labelledby="titulo-resultado">
+    <h2 id="titulo-resultado">Régua da janela</h2>
+    <p id="vigencia" class="vigencia"></p>
+    <div class="numeros">
+      <div class="numero disponivel">
+        <span class="rotulo">Disponível agora</span>
+        <strong id="disponivel">R$ 0,00</strong>
+      </div>
+      <div class="numero retido">
+        <span class="rotulo">Retido até a liberação</span>
+        <strong id="retido">R$ 0,00</strong>
+      </div>
+      <div class="numero liberacao">
+        <span class="rotulo">Liberação do excedente</span>
+        <strong id="liberacao">sem retenção</strong>
+      </div>
+    </div>
+
+    <div class="regua" aria-hidden="true">
+      <div class="regua-trilho">
+        <div id="regua-disponivel" class="regua-parte parte-disponivel"></div>
+        <div id="regua-retido" class="regua-parte parte-retido"></div>
+      </div>
+      <div class="regua-marcas"><span>20h</span><span>0h</span><span>6h</span><span>fim de semana</span><span>6h do dia útil</span></div>
+    </div>
+    <p id="contagem" class="contagem" aria-live="polite"></p>
+    <div id="janelas" class="janelas"></div>
+    <ul id="avisos" class="avisos"></ul>
+  </section>
+</main>
+
+<section class="explicacao" aria-labelledby="titulo-regra">
+  <h2 id="titulo-regra">A regra em quatro linhas</h2>
+  <ol>
+    <li><strong>Janela:</strong> noite das 20h às 6h, sábado e domingo inteiros, feriado inteiro. Janelas coladas viram uma só: sexta 21h até segunda 6h é uma janela contínua.</li>
+    <li><strong>Teto acumulado:</strong> R$ 7 mil para pessoa física e R$ 30 mil para empresa não autorizada, sobre o que entrou na janela. Saldo anterior fica fora; cheque especial não é saldo anterior.</li>
+    <li><strong>Liberação:</strong> o excedente fica usável às 6h do primeiro dia útil seguinte. Feriado na segunda empurra para terça.</li>
+    <li><strong>Calendário:</strong> de 01/01/2027 a 28/02/2027 o banco informa e faculta a adesão antecipada; em 01/03/2027 o teto vira obrigatório. Limite maior pode ser pedido, com diligência do banco.</li>
+  </ol>
+  <p class="fonte">Fonte: Banco Central do Brasil, Resolução BCB nº 639, de 18/12/2026, conferida em 21/12/2026. Feriados nacionais e dias sem expediente bancário calculados por regra; feriado da sua cidade entra pela API em <code>feriados_extras</code>. Esta página calcula a regra sobre os valores informados e não consulta conta nem banco.</p>
+  <p class="fonte">Para integrar: <code>POST /v1/calcular</code>, <code>POST /v1/simular-pagamento</code>, <code>GET /v1/janela</code>, <code>GET /v1/feriados</code> e <code>GET /v1/regra</code>, com OpenAPI em <code>/docs</code> ao subir o serviço local.</p>
+</section>
+
+<footer>
+  <p>limite-pix-api, software livre MIT. Feito para fintech, conta digital, e-commerce e caixa que recebe fora do expediente explicar o saldo sem inventar número.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

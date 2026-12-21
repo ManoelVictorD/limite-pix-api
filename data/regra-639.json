@@ -1,0 +1,42 @@
+{
+  "atualizado_em": "2026-12-21",
+  "fonte_dor": "A partir de 01/03/2027 o dinheiro recebido à noite, no fim de semana e em feriado só pode ser usado até o teto acumulado, e quem recebe Pix fora do expediente vai perguntar quanto está retido e quando libera (análise de mercado de 19/12/2026).",
+  "fontes": [
+    {
+      "assunto": "Tetos de R$ 7.000,00 (pessoa natural, inclusive empresário individual) e R$ 30.000,00 (pessoa jurídica não autorizada) para uso de recursos recebidos no período noturno, fins de semana e feriados; saldo anterior fora do cálculo; limite maior a pedido com diligência; informação e adesão antecipada de 01/01/2027 a 28/02/2027; obrigatoriedade em 01/03/2027",
+      "data_conferencia": "2026-12-21",
+      "data_fonte": "2026-12-18",
+      "fonte": "Banco Central do Brasil, texto da Resolução BCB nº 639 (espelho conferido em 21/12/2026): https://okai.com.br/banco-central/documentos/2026-12-18/resolucao-bcb-n-639",
+      "id": "bcb-resolucao-639",
+      "nome": "Banco Central do Brasil, Resolução BCB nº 639, de 18/12/2026",
+      "vigencia_desde": "2027-01-01"
+    },
+    {
+      "assunto": "Feriados nacionais fixos por lei e dias sem expediente bancário móveis (Carnaval, Sexta-feira Santa e Corpus Christi) calculados a partir da Páscoa; feriado estadual ou municipal entra como feriado extra informado por quem chama a API",
+      "data_conferencia": "2026-12-21",
+      "data_fonte": "2026-12-21",
+      "fonte": "Febraban, calendário de feriados bancários (conferido em 21/12/2026)",
+      "id": "calendario-bancario",
+      "nome": "Calendário de feriados nacionais e de expediente bancário (Febraban)",
+      "vigencia_desde": "2026-12-21"
+    }
+  ],
+  "metodologia_resumo": "Tetos, janelas e datas vêm do texto da Resolução BCB nº 639, de 18/12/2026. Só contam recursos creditados na janela de referência; saldo anterior fica fora. Janelas sobrepostas são fundidas e o excedente libera às 6h do primeiro dia útil seguinte. Feriados nacionais e dias sem expediente bancário são calculados por regra (fixos e móveis pela Páscoa), nunca por tabela copiada sem fonte.",
+  "natureza": "regra publicada com vigência futura escalonada; cálculo antes da vigência é simulação declarada",
+  "regra": {
+    "altera": "Resolução BCB nº 142, de 23 de setembro de 2021 (novo art. 2º-C)",
+    "data_conferencia": "2026-12-21",
+    "data_fonte": "2026-12-18",
+    "feriado": "0h às 24h do feriado",
+    "fim_de_semana": "0h de sábado às 24h de domingo",
+    "fonte": "Banco Central do Brasil, texto da Resolução BCB nº 639 (espelho conferido em 21/12/2026): https://okai.com.br/banco-central/documentos/2026-12-18/resolucao-bcb-n-639",
+    "informacao_e_adesao_antecipada": "01/01/2027 a 28/02/2027",
+    "liberacao": "6h do primeiro dia útil seguinte ao início da janela",
+    "nome": "Resolução BCB nº 639, de 18 de dezembro de 2026",
+    "obrigatorio_desde": "2027-03-01",
+    "periodo_noturno": "20h de um dia às 6h do dia seguinte",
+    "teto_pessoa_natural_centavos": 700000,
+    "teto_pj_nao_autorizada_centavos": 3000000
+  },
+  "versao_dados": "2026.12.21"
+}

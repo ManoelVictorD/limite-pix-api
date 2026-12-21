@@ -1,0 +1,1 @@
+{"tipo_conta":"pessoa_natural","saldo_anterior":1000,"creditos":[{"valor":10000,"recebido_em":"2027-03-05T21:00:00"}],"referencia":"2027-03-06T10:00:00"}

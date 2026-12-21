@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "limite-pix-api"
+version = "1.0.0"
+description = "API livre que calcula quanto do dinheiro recebido à noite, no fim de semana e em feriado pode ser usado agora e quanto fica retido até as 6h do primeiro dia útil seguinte, pela Resolução BCB nº 639, de 18/12/2026."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "Manoel Victor Duarte", email = "victorduarterabelo@gmail.com" }]
+keywords = ["pix", "banco-central", "resolucao-639", "limite", "feriados", "api", "fastapi", "fintech"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Security",
+]
+dependencies = [
+    "fastapi==0.167.0",
+    "uvicorn[standard]==0.56.0",
+    "pydantic==2.14.4",
+]
+
+[project.scripts]
+limite-pix-api = "limite_pix_api.cli:main"
+
+[project.urls]
+Homepage = "https://manoelvictord.github.io/limite-pix-api/"
+Repository = "https://github.com/ManoelVictorD/limite-pix-api"
+Issues = "https://github.com/ManoelVictorD/limite-pix-api/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S"]
+ignore = ["S110", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["S101", "S106"]
+"fuzz/*.py" = ["S101", "S311"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 92
+show_missing = true
+
+[tool.mypy]
+ignore_missing_imports = true
+warn_unused_ignores = true
