@@ -1,27 +1,65 @@
 # Especialistas por disciplina do limite-pix-api
 
-Vereditos de 21/12/2026, com referência, decisão e evidência por item,
-amarrados à árvore do HEAD publicado. Departamento sem superfície
-neste produto é N/A declarado com o motivo, nunca pulado.
+Vereditos conferidos na passada ESP-01 a ESP-07 de 21/12/2026, com a
+numeração do ROSTER oficial (ESP-01 produto, ESP-02 arquitetura,
+ESP-03 UX/UI, ESP-04 front-end, ESP-05 back-end/API, ESP-06
+dados/BI, ESP-07 mobile, e assim por diante até ESP-21). A versão de
+nascimento trazia os códigos fora do ROSTER; a evidência foi
+preservada e redistribuída para o departamento certo nesta passada.
+Amarração: árvore resultante desta passada, marcada pela tag v1.0.0
+e pela release com SBOM; push novo invalida o veredito afetado.
+Departamento sem superfície é N/A declarado com o motivo, nunca
+pulado.
 
-- ESP-01: PASSA. Evidência: arquitetura de núcleo puro em src/limite_pix_api/core com API, CLI e demo finas por cima, docs/architecture.md.
-- ESP-02: PASSA. Evidência: segurança web com erro sem eco, rate limit, cabeçalhos e innerHTML ausente, THREAT-MODEL.md.
-- ESP-03: PASSA. Evidência: QA visual com screenshot desktop, tablet e mobile e baselines versionadas em tests/visual-baselines.
-- ESP-04: PASSA. Evidência: acessibilidade axe sem critical ou serious, foco visível e alvo de toque de 44 px.
-- ESP-05: PASSA. Evidência: performance com budget executável em scripts/perf_budget.py e demo abaixo de 10 KB gzip.
-- ESP-06: PASSA. Evidência: testes de unidade, integração, contrato, fuzz de 6000 entradas e mutação dirigida 5 de 5 com break 100.
-- ESP-07: PASSA. Evidência: cadeia de suprimentos com actions por SHA, actions.lock, SBOM CycloneDX, Socket e Scorecard.
-- ESP-08: PASSA. Evidência: privacidade sem coleta e sem dado pessoal persistido, auditoria só com rota, status e duração, PRIVACY.md.
-- ESP-09: PASSA. Evidência: conteúdo com fonte primária e data de conferência, vigência declarada antes de 01/03/2027.
-- ESP-10: PASSA. Evidência: responsivo na matriz de 320, 390, 430, 768, 1024, 1280, 1440 e 1920 px sem rolagem horizontal.
-- ESP-11: PASSA. Evidência: design de talão de caixa com tokens versionados e objeto assinatura, a régua da janela, docs/DESIGN.md.
-- ESP-12: PASSA. Evidência: DAST ZAP baseline contra a demo publicada, com gate de alerta alto e regras justificadas em .zap/rules.tsv.
-- ESP-13: PASSA. Evidência: dependências com Dependabot e cooldown de 7 dias, pip-audit e revisão de dependências bloqueantes.
-- ESP-14: PASSA. Evidência: regressão visual com baselines versionadas e razão de captura conferida no QA visual.
-- ESP-15: PASSA. Evidência: orçamento de celular declarado e medido, fonte do sistema e zero imagem pesada na demo.
-- ESP-16: PASSA. Evidência: teclado com pular para a calculadora, foco visível, aria-busy no carregando e movimento reduzido respeitado.
-- ESP-17: PASSA. Evidência: ruff e formatação que reprovam no CI, mypy nos tipos e materiais sem travessão.
-- ESP-18: PASSA. Evidência: frescor de dados com validade de 30 dias que reprova e contrato de dados executável sobre os JSON.
-- ESP-19: PASSA. Evidência: observabilidade com uptime horário da demo, issue de alerta e security.txt publicado.
-- ESP-20: PASSA. Evidência: servidor local com health, OpenAPI, ETag e contêiner sem privilégio somente leitura, docs/RUNBOOK.md.
-- ESP-21: PASSA. Evidência: documentação completa com matriz A65, catálogo A57 a A64, design, produto e dicionário de dados.
+- ESP-01 Produto/requisitos: PASSA. Dor, persona, JTBD, North Star,
+  métrica de guarda e critérios de aceite em `docs/PRODUTO.md`, com
+  fonte primária e vigência declarada antes de 01/03/2027.
+- ESP-02 Arquitetura de software: PASSA. Núcleo puro em
+  `src/limite_pix_api/core` com API, CLI e demo finas por cima,
+  decisão em `docs/architecture.md` e ADR 0001.
+- ESP-03 UX/UI/design system: PASSA. Identidade de talão de caixa
+  com tokens versionados e objeto assinatura, a régua da janela, em
+  `docs/DESIGN.md`; QA visual com baselines nos 3 tamanhos.
+- ESP-04 Front-end: PASSA. Demo sem innerHTML, CSP e cabeçalhos,
+  axe sem critical ou serious, foco visível, alvo de toque de 44 px
+  e console silencioso.
+- ESP-05 Back-end/API: PASSA. FastAPI com OpenAPI, ETag, erro sem
+  eco, rate limit, validação no servidor e contêiner sem privilégio
+  somente leitura, contrato provado em `tests/test_api.py`.
+- ESP-06 Dados/BI: PASSA. Regra e feriados com fonte, data e
+  frescor de 30 dias que reprova ao vencer, dicionário em
+  `docs/DICIONARIO-DE-DADOS.md` e contrato de dados executável.
+- ESP-07 Mobile/PWA: PASSA. Demo responsiva na matriz de 320 a
+  1920 px sem rolagem horizontal; PWA instalável e share_target N/A
+  justificados em `docs/MOBILE.md`.
+- ESP-08 Desktop: N/A. Sem aplicativo desktop; API, CLI e demo web
+  cobrem a superfície.
+- ESP-09 IoT/embarcado: N/A. Sem firmware nem hardware.
+- ESP-10 Cloud/DevOps/SRE: PASSA. Pages com uptime horário, SLO,
+  rollback e runbook em `docs/`, workflows por SHA com actions.lock.
+- ESP-11 Segurança ofensiva: PASSA. DAST ZAP contra a demo com gate
+  de alerta alto e regras justificadas, fuzz de 6000 entradas.
+- ESP-12 Segurança defensiva/AppSec: PASSA. CodeQL, pip-audit,
+  revisão de dependências bloqueante, Dependabot com cooldown de 7
+  dias e secret scanning com push protection no repositório.
+- ESP-13 Privacidade/LGPD/governança de IA: PASSA. Sem coleta e sem
+  dado pessoal persistido, auditoria só com rota, status e duração,
+  `PRIVACY.md`.
+- ESP-14 QA/testes: PASSA. Unidade, integração, contrato, fuzz,
+  mutação dirigida com break de 100 e regressão visual versionada.
+- ESP-15 Performance: PASSA. Orçamento executável em
+  `scripts/perf_budget.py`, demo leve em gzip e núcleo com p95
+  medido, fonte do sistema e zero imagem pesada na demo.
+- ESP-16 Acessibilidade: PASSA. Pular para a calculadora, foco
+  visível, aria-busy no carregando e movimento reduzido respeitado.
+- ESP-17 Código limpo/higiene: PASSA. Ruff, formatação e mypy que
+  reprovam no CI, materiais sem travessão.
+- ESP-18 Documentação/DX: PASSA. README com exemplo executável,
+  matriz de testes, design, produto e dicionário de dados.
+- ESP-19 Release/supply chain: PASSA. Release fechada por tag com
+  SBOM SPDX e atestação em `.github/workflows/release.yml`, actions
+  por SHA com actions.lock, Socket e Scorecard.
+- ESP-20 Observabilidade/incidente: PASSA. Uptime horário da demo,
+  issue de alerta, security.txt publicado e `docs/RUNBOOK.md`.
+- ESP-21 Dados/ML/IA: N/A. Nenhum modelo ou inferência neste
+  produto; o cálculo é regra determinística com fonte oficial.

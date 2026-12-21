@@ -8,6 +8,8 @@ Esta API calcula isso sem inventar número: tipo de conta, saldo anterior, créd
 
 Demo ao vivo: https://manoelvictord.github.io/limite-pix-api/
 
+![Talão de conferência da demo no computador](demo/screenshots/talao-desktop.jpg)
+
 ## A dor
 
 Quem recebe fora do expediente vai ver saldo que parece travado e perguntar por quê. Fintech, conta digital, e-commerce e sistema de caixa que escrevem a regra à mão em cada tela erram a janela colada (sexta 21h até segunda 6h é uma janela só), o feriado na segunda, o saldo anterior que não consome o teto e o pagamento agendado que consome. Aqui a regra mora num núcleo testado, com o mesmo resultado na API, na CLI e na demo.
