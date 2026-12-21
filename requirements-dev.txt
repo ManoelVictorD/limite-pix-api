@@ -1,7 +1,7 @@
 -r requirements.txt
 pytest==9.2.0
 coverage==7.16.2
-httpx==0.28.1
+httpx==0.29.0
 ruff==0.17.7
 mypy==2.4.1
 playwright==1.66.0
