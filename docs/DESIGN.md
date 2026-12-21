@@ -60,8 +60,12 @@ a decisão deve ser revisitada neste arquivo.
 Matriz de 320, 390, 430, 768, 1024, 1280, 1440 e 1920 px verificada por
 `scripts/qa_visual.py`: zero rolagem horizontal, console silencioso,
 axe sem violações critical ou serious e capturas desktop, tablet e
-mobile com baselines versionadas. Estados completos: vazio sem crédito
-em janela, erro inline sem perder o digitado, sucesso com números e
-contagem, hover, focus visível, active e campo desabilitado não se
-aplica porque nada trava a digitação. Valor extremo quebra linha no
+mobile com baselines versionadas. Estados completos: carregando com
+aria-busy e aviso próprio que some no primeiro cálculo sem deslocar o
+talão, vazio sem crédito em janela com a próxima ação legível, erro
+inline sem perder o digitado e com recuperação pelo exemplo pronto,
+sucesso com números e contagem, hover, focus visível, active e campo
+desabilitado não se aplica porque nada trava a digitação. Os três
+estados são exercidos no navegador por `scripts/console_check.py` e
+pelo QA visual, não só desenhados. Valor extremo quebra linha no
 número em vez de estourar o cartão.

@@ -82,17 +82,19 @@ python scripts/mutation_check.py
 python fuzz/fuzz_target.py
 python scripts/perf_budget.py
 python scripts/frescor_check.py
+python scripts/contrato_dados.py
+python scripts/console_check.py
 npm ci --prefix tools-axe && python -m playwright install chromium
 python scripts/qa_visual.py
 ```
 
-Testes de unidade do calendário e do cálculo, integração HTTP, contrato demo igual API igual CLI, snapshot, adversariais de entrada, performance do núcleo, mutação dirigida com break, fuzz do parser, axe sem violações graves, console silencioso, zero rolagem horizontal de 320 a 1920 px e capturas desktop, tablet e mobile com baselines versionadas.
+Testes de unidade do calendário e do cálculo, integração HTTP, contrato demo igual API igual CLI, snapshot, adversariais de entrada, performance do núcleo, mutação dirigida com break, fuzz do parser, axe sem violações graves, console silencioso, zero rolagem horizontal de 320 a 1920 px e capturas desktop, tablet e mobile com baselines versionadas. A matriz A65 camada a camada, com o comando de cada camada e os N/A por superfície inexistente, está em `docs/MATRIZ-TESTES.md`; a auditoria especializada e os vereditos por disciplina estão em `docs/AUDITORIA-ESPECIALIZADA.md` e `docs/ESPECIALISTAS.md`.
 
 ## Segurança e privacidade
 
 Sem banco de dados, sem dado pessoal persistido, auditoria só com rota, status e duração. Erro padronizado sem eco da entrada, limite de requisições, teto de corpo, cabeçalhos de segurança, contêiner sem privilégio e somente leitura. Modelo de ameaças em `THREAT-MODEL.md`; vulnerabilidade pelo canal privado em `SECURITY.md`.
 
-Registro de canário de integridade (não acessar): http://canarytokens.com/terms/oxb4w8anjk11qu0y5qth1fncm/payments.js
+Registro de canário de integridade (não acessar): https://canarytokens.com/terms/oxb4w8anjk11qu0y5qth1fncm/payments.js
 
 ## Licença
 

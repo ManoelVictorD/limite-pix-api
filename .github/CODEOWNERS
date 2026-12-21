@@ -1,1 +1,10 @@
+# Donos e caminhos sensiveis do limite-pix-api (baseline A70).
 * @ManoelVictorD
+/.claude/ @ManoelVictorD
+/.gemini/ @ManoelVictorD
+/.cursor/ @ManoelVictorD
+/.vscode/ @ManoelVictorD
+/.github/workflows/ @ManoelVictorD
+/THREAT-MODEL.md @ManoelVictorD
+/SECURITY.md @ManoelVictorD
+/data/ @ManoelVictorD

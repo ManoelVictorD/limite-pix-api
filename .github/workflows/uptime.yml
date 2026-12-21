@@ -1,0 +1,30 @@
+name: Uptime da demo
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+jobs:
+  uptime:
+    name: uptime
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Health-check do Pages e do security.txt
+        run: |
+          corpo=$(curl -fsS --max-time 30 https://manoelvictord.github.io/limite-pix-api/)
+          echo "$corpo" | grep -q "quanto do Pix da noite" || { echo "titulo da demo nao encontrado"; exit 1; }
+          codigo=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://manoelvictord.github.io/limite-pix-api/.well-known/security.txt)
+          test "$codigo" = "200" || { echo "security.txt respondeu $codigo"; exit 1; }
+          echo "demo e security.txt no ar"
+      - name: Abrir issue de alerta se cair
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Uptime da demo falhou" --body "O health-check horario da demo falhou. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Fechar quando a demo voltar." || true

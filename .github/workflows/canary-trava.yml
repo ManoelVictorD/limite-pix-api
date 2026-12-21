@@ -9,14 +9,15 @@ jobs:
   canario:
     name: canary-trava
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Canário presente e idêntico, sem acessar a URL
         run: |
           python3 - <<'PY'
           import re
           from pathlib import Path
-          padrao = re.compile(r"https?://[a-z0-9.-]+/terms/[a-z0-9]+/[a-z]+\.js")
+          padrao = re.compile(r"https://canarytokens\.[a-z]+/terms/[a-z0-9]+/[a-z]+\.js")
           readme = padrao.findall(Path("README.md").read_text(encoding="utf-8"))
           ameacas = padrao.findall(Path("THREAT-MODEL.md").read_text(encoding="utf-8"))
           assert len(readme) == 1 and readme == ameacas, (readme, ameacas)

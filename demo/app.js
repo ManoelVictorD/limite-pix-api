@@ -233,6 +233,9 @@ if (typeof document !== "undefined") {
 
   function atualizar() {
     const erro = $("erro");
+    const carregando = $("carregando");
+    if (carregando) carregando.hidden = true;
+    document.querySelector(".resultado").setAttribute("aria-busy", "false");
     try {
       const entrada = lerEntrada();
       const resultado = calcular(entrada);

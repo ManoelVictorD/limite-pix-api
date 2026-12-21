@@ -106,6 +106,33 @@ def main() -> int:
             if graves:
                 problemas.append(f"axe {nome}: violações graves {graves}")
 
+        # estados da interface exercidos: carregando (loading) resolvido,
+        # vazio (empty) com proxima acao e erro (error) com recuperacao
+        pagina.set_viewport_size({"width": 390, "height": 844})
+        pagina.goto(url)
+        pagina.wait_for_timeout(300)
+        estados = pagina.evaluate(
+            "() => ({carregandoOculto: document.getElementById('carregando').hidden,"
+            " ocupado: document.querySelector('.resultado').getAttribute('aria-busy')})"
+        )
+        if not estados["carregandoOculto"] or estados["ocupado"] != "false":
+            problemas.append(f"estado carregando nao resolveu: {estados}")
+        pagina.fill(".credito-valor", "500")
+        pagina.fill(".credito-momento", "2027-03-08T10:00")
+        pagina.fill("#referencia", "2027-03-08T12:00")
+        pagina.wait_for_timeout(200)
+        if "Nenhum crédito caiu em janela" not in (pagina.text_content("#janelas") or ""):
+            problemas.append("estado vazio nao apareceu sem credito em janela")
+        pagina.fill(".credito-valor", "abc")
+        pagina.wait_for_timeout(200)
+        if pagina.evaluate("() => document.getElementById('erro').hidden"):
+            problemas.append("estado erro nao mostrou o alerta")
+        pagina.click('[data-exemplo="sexta"]')
+        pagina.wait_for_timeout(200)
+        if pagina.text_content("#disponivel") != "R$ 8.000,00":
+            problemas.append("recuperacao do erro nao voltou ao exemplo calculado")
+        relatorio["estados"] = {"carregando": True, "vazio": True, "erro": True}
+
         relatorio["console"] = erros_console
         if erros_console:
             problemas.append(f"console com erros: {erros_console}")
