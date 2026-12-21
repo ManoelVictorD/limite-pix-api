@@ -21,6 +21,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
+from typing import cast
 
 from .calendario import FUSO, Janela, janela_do_momento
 
@@ -295,7 +296,7 @@ def _avisos(entrada: EntradaCalculo, teto: int | None, teto_vale: bool) -> list[
 def simular_pagamento(entrada: EntradaCalculo, valor_centavos: int) -> dict[str, object]:
     """Cabe um pagamento agora, sem fracionar para contornar o teto (§ 10)?"""
     resultado = calcular(entrada)
-    disponivel = int(resultado["disponivel_agora_centavos"])  # type: ignore[arg-type]
+    disponivel = cast(int, resultado["disponivel_agora_centavos"])
     cabe = valor_centavos <= disponivel
     return {
         "valor_centavos": valor_centavos,

@@ -145,33 +145,33 @@ def janela_do_momento(
         intervalos.extend(_intervalos_do_dia(dia + timedelta(days=deslocamento), feriados_extras))
     intervalos.sort(key=lambda item: item[0])
 
-    fundidas: list[list[object]] = []
-    for inicio, fim, tipo in intervalos:
-        if fundidas and inicio <= fundidas[-1][1]:  # type: ignore[operator]
-            atual = fundidas[-1]
-            if fim > atual[1]:  # type: ignore[operator]
-                atual[1] = fim
-            tipos = atual[2]  # type: ignore[assignment]
-            if tipo not in tipos:  # type: ignore[operator]
-                tipos.append(tipo)  # type: ignore[attr-defined]
-        else:
-            fundidas.append([inicio, fim, [tipo]])
+    @dataclass
+    class Fundida:
+        inicio: datetime
+        fim: datetime
+        tipos: list[str]
 
-    for inicio, fim, tipos in fundidas:
-        if inicio <= local < fim:  # type: ignore[operator]
-            liberacao_dia = proximo_dia_util(inicio.date(), feriados_extras)  # type: ignore[attr-defined]
+    fundidas: list[Fundida] = []
+    for inicio, fim, tipo in intervalos:
+        if fundidas and inicio <= fundidas[-1].fim:
+            atual = fundidas[-1]
+            atual.fim = max(atual.fim, fim)
+            if tipo not in atual.tipos:
+                atual.tipos.append(tipo)
+        else:
+            fundidas.append(Fundida(inicio=inicio, fim=fim, tipos=[tipo]))
+
+    for fundida in fundidas:
+        if fundida.inicio <= local < fundida.fim:
+            liberacao_dia = proximo_dia_util(fundida.inicio.date(), feriados_extras)
             liberacao = datetime.combine(liberacao_dia, HORA_LIBERACAO, tzinfo=FUSO)
-            # A liberação nunca é antes do fim da janela: se a cadeia de
-            # feriados passar do primeiro dia útil calculado (não passa,
-            # por construção), o fim da janela manda.
-            if liberacao < fim:  # type: ignore[operator]
-                liberacao = fim  # type: ignore[assignment]
+            if liberacao < fundida.fim:
+                liberacao = fundida.fim
             ordem = ("noturno", "fim_de_semana", "feriado")
-            tipos_ordenados = tuple(t for t in ordem if t in tipos)  # type: ignore[operator]
             return Janela(
-                inicio=inicio,  # type: ignore[arg-type]
-                fim=fim,  # type: ignore[arg-type]
-                tipos=tipos_ordenados,
+                inicio=fundida.inicio,
+                fim=fundida.fim,
+                tipos=tuple(t for t in ordem if t in fundida.tipos),
                 liberacao=liberacao,
             )
     return None
