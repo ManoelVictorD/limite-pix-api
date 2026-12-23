@@ -129,3 +129,33 @@ footer { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem 2.5rem; color: #c
   .regua-marcas span:nth-child(2), .regua-marcas span:nth-child(4) { display: none; }
 }
 .carregando { border: 1px dashed var(--latao); border-radius: var(--raio); padding: 1rem; color: var(--tinta-suave); min-height: 3.5rem; margin: 0 0 1rem; }
+
+/* Cores forcadas (ESP-16, 2026-12-23): estado, veredito e foco nao
+   dependem so da paleta propria; entram cores do sistema, borda,
+   padrao de linha e peso de fonte nos seletores reais da interface. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  button { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled { color: GrayText; border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type='checkbox'], input[type='radio'], input[type='range'] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 1px solid CanvasText; }
+  .resultado, .caixa, .janela, .numeros, .avisos { background: Canvas; color: CanvasText;
+    border: 1px solid CanvasText; box-shadow: none; }
+  .erro, .retido { border: 2px solid Highlight; font-weight: bold; }
+  .vigencia, .selo-janela { border: 2px dashed CanvasText; }
+  .disponivel, .liberacao { border: 1px solid CanvasText; }
+  .regua-trilho { background: Canvas; border: 1px solid CanvasText; }
+  .parte-disponivel { background: Highlight; }
+  .parte-retido { background: CanvasText; }
+  .carregando, .vazio { border: 1px dashed CanvasText; }
+  .pular { background: Canvas; color: LinkText; border: 1px solid CanvasText; }
+  .remover { border: 2px solid ButtonText; font-weight: bold; }
+  ::selection { background: Highlight; color: HighlightText; }
+}
