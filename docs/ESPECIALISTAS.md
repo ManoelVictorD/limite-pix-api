@@ -75,3 +75,12 @@ pulado.
   issue de alerta, security.txt publicado e `docs/RUNBOOK.md`.
 - ESP-21 Dados/ML/IA: N/A. Nenhum modelo ou inferência neste
   produto; o cálculo é regra determinística com fonte oficial.
+
+## ESP-20, runbook no detector endurecido (2026-12-23)
+
+Veredito: aprovado após correção. O `docs/RUNBOOK.md` foi completado
+na passada especialistas ESP-15 a ESP-21 de 2026-12-23 com os cinco
+temas de operação, subida, saúde, diagnóstico, rollback e escalação,
+com comandos e caminhos reais desta stack, preservando o conteúdo
+válido anterior. Verificação local pela função `runbook_operacao_ok`
+do detector endurecido antes do push, sem tema faltante.
