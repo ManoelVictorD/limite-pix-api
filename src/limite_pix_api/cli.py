@@ -43,7 +43,7 @@ def _ler_entrada(caminho: str | None) -> dict[str, Any]:
 PRAZO_DRENAGEM_SEGUNDOS = 12
 
 
-def opcoes_do_servidor(host: str, porta: int) -> dict[str, object]:
+def opcoes_do_servidor(host: str, porta: int) -> dict[str, Any]:
     """Opções aprovadas do uvicorn, incluindo a drenagem graciosa."""
     return {
         "host": host,
