@@ -36,6 +36,22 @@ def _ler_entrada(caminho: str | None) -> dict[str, Any]:
     return dados
 
 
+# ESP-10 (2026-12-28): prazo de drenagem do uvicorn ao receber
+# SIGTERM ou SIGINT. O cálculo é em memória, sem banco nem fila,
+# então 12 segundos terminam a requisição em andamento sem segurar
+# a troca de versão do contêiner.
+PRAZO_DRENAGEM_SEGUNDOS = 12
+
+
+def opcoes_do_servidor(host: str, porta: int) -> dict[str, object]:
+    """Opções aprovadas do uvicorn, incluindo a drenagem graciosa."""
+    return {
+        "host": host,
+        "port": porta,
+        "timeout_graceful_shutdown": PRAZO_DRENAGEM_SEGUNDOS,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="limite-pix-api",
@@ -98,7 +114,7 @@ def main(argv: list[str] | None = None) -> int:
             import uvicorn
 
             config = Config.do_ambiente()
-            uvicorn.run("limite_pix_api.app:app", host=config.host, port=config.porta)
+            uvicorn.run("limite_pix_api.app:app", **opcoes_do_servidor(config.host, config.porta))
     except ErroDeEntrada as exc:
         print(
             json.dumps({"erro": {"codigo": "entrada_invalida", "mensagem": str(exc)}}),

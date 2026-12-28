@@ -36,3 +36,9 @@ entram no orçamento de disponibilidade: rodam na máquina de quem usa,
 e o compromisso delas é o contrato provado na suíte. O drill de
 rollback foi exercitado em 21/12/2026 com RTO medido e roda no CI a
 cada push; registro em `docs/DRILL-ROLLBACK.md`.
+
+## Encerramento gracioso, registro de 2026-12-28, ESP-10
+
+O comando servir sobe o uvicorn com prazo de drenagem de 12 segundos: ao receber SIGTERM ou SIGINT, o servidor para de aceitar conexão nova, termina o cálculo em andamento e só então encerra; o que passar do prazo é fechado à força pelo próprio uvicorn.
+
+Números próprios: cálculo em memória sobre os lançamentos da requisição, sem banco e sem fila, então 12 segundos cobrem a requisição mais pesada aceita sem segurar a troca de versão no contêiner. Gatilho de revisão: se a API ganhar persistência ou chamada a serviço externo, o prazo é remedido contra a latência real dessa chamada.
