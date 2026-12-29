@@ -13,6 +13,8 @@ def exercitar(dados: object) -> None:
     try:
         calcular(entrada_de_dict(dados))
     except ErroDeEntrada:
+        # Recusa prevista de entrada invalida: e o comportamento sob
+        # teste do fuzz, nao uma falha escondida (ESP-17, 2026-12-29).
         pass
 
 

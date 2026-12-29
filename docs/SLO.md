@@ -42,3 +42,15 @@ cada push; registro em `docs/DRILL-ROLLBACK.md`.
 O comando servir sobe o uvicorn com prazo de drenagem de 12 segundos: ao receber SIGTERM ou SIGINT, o servidor para de aceitar conexão nova, termina o cálculo em andamento e só então encerra; o que passar do prazo é fechado à força pelo próprio uvicorn.
 
 Números próprios: cálculo em memória sobre os lançamentos da requisição, sem banco e sem fila, então 12 segundos cobrem a requisição mais pesada aceita sem segurar a troca de versão no contêiner. Gatilho de revisão: se a API ganhar persistência ou chamada a serviço externo, o prazo é remedido contra a latência real dessa chamada.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-29)
+
+Acorda uma pessoa a resposta que liberar para uso imediato valor que
+a regra do período noturno, do fim de semana ou do feriado manda
+reter, ou que reter sem data de liberação o que já devia estar livre.
+Urgência: quem recebe Pix à noite decide pagamento com esse número, e
+número errado vira compra negada ou compromisso assumido sem fundo.
+Ação possível: corrigir a janela ou o calendário, republicar e
+repetir a consulta de prova. Impacto visível: o valor errado aparece
+na resposta da API e na demonstração. Lentidão sem erro de valor fica
+na fila de melhoria, com o orçamento de erro medindo.

@@ -13,3 +13,7 @@ dist/
 build/
 *.egg-info/
 .env
+
+# Ambiente (ESP-18, 2026-12-29): variantes do .env fora, exemplo dentro
+.env.*
+!.env.example

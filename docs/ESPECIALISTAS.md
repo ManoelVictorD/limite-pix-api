@@ -107,3 +107,33 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `06ae1ded8a6168aa08d
 ## ESP-08 a ESP-14, passada de 2026-12-28, frente B
 
 Vereditos amarrados ao HEAD base `dfb423bb4ed3325da28b1e9ebea1440c320e22a7` relido no remoto antes da edição. ESP-08 N/A nomeado: API em Python sem desktop Electron. ESP-09 N/A nomeado: nenhum firmware ou dispositivo, o cálculo é serviço HTTP e CLI. ESP-10 PASSA: uvicorn com drenagem de 12 segundos nas opções do comando servir, provado por teste. ESP-11 N/A nomeado após busca no código: nenhuma rota redireciona por parâmetro e a demonstração não aceita destino externo. ESP-12 PASSA: docs/BUILD-CONFIG.md com a construção da API e da imagem. ESP-13 PASSA: encarregado do artigo 41 indicado no PRIVACY.md, com o fluxo sem persistência fundamentado. ESP-14 PASSA: teste de lista de verificação sobre o cálculo do teto noturno e de fim de semana.
+
+## ESP-15 a ESP-21 (2026-12-29)
+
+| Prática | Veredito | Registro |
+|---|---|---|
+| ESP-15 imagem responsiva | N/A | Demonstração sem imagem de conteúdo |
+| ESP-16 título por vista | PASSA | Título descritivo da demonstração conferido |
+| ESP-17 exceção não ignorada | PASSA | Recusa do fuzz justificada no lugar |
+| ESP-18 ambiente documentado | PASSA | .env.example completado e .gitignore fechado |
+| ESP-19 revisão de dependência | PASSA | Severidade alta acrescentada ao workflow |
+| ESP-20 alerta acionável | PASSA | Critério próprio no docs/SLO.md |
+| ESP-21 esquema de dados de modelo | N/A | Janela do Pix por regra, sem modelo |
+
+A demonstração do talão é texto e tabela montados no navegador, sem
+imagem de conteúdo: a captura que existe no repositório é registro
+visual de teste, fora da página, então srcset não se aplica
+(ESP-15). O título da demonstração já pergunta quanto do Pix da
+noite dá para usar agora, descritivo e único na vista única
+(ESP-16). No alvo de fuzz, a recusa prevista de entrada inválida
+ganhou justificativa escrita no próprio bloco, deixando claro que é
+o comportamento sob teste (ESP-17). O .env.example foi completado
+com o caminho alternativo dos dados e a variável da QA, e o
+.gitignore passou a cobrir as variantes do .env mantendo o exemplo
+versionado (ESP-18). O workflow de revisão de dependência ganhou o
+bloqueio em severidade alta que faltava, com ação fixada por SHA
+completo e disparo só em pull request (ESP-19). O critério de
+chamado do SLO trata do valor liberado ou retido contra a regra da
+janela (ESP-20). O cálculo é regra da resolução sobre horário e
+calendário, sem modelo treinado, portanto sem esquema de dados de
+treino ou de serviço (ESP-21).
