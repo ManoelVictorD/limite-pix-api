@@ -137,3 +137,7 @@ chamado do SLO trata do valor liberado ou retido contra a regra da
 janela (ESP-20). O cálculo é regra da resolução sobre horário e
 calendário, sem modelo treinado, portanto sem esquema de dados de
 treino ou de serviço (ESP-21).
+
+## ESP-01 Produto: passada de 30/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `a13ae0bd44e4fedb45f65ddebd48e70855b7a828` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 30/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, a prática que faltava neste repo segundo a matriz da passada de 29/12/2026: análise conjunta de escolha com atributos e níveis reais do produto, combinações proibidas declaradas antes da coleta, tarefa repetida de escolha entre perfis completos com opção de nenhum, hipótese declarada, perfil e tamanho de amostra alvo como estimativa de coleta, utilidades parciais e importância relativa só após a coleta, simulação só dentro dos níveis testados e decisão cruzada com custo de entregar cada nível e teste real de compra ou uso. Registro declarado não executado e sem coleta até 30/12/2026; nenhum número, usuário, métrica, demanda ou preço inventado como fato. Vereditos existentes das demais disciplinas preservados sem alteração.
