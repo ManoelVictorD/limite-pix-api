@@ -188,3 +188,26 @@ Tarefa de escolha repetida: em cada tarefa, escolher entre três perfis completo
 - Simulação de preferência só dentro dos níveis testados, nunca extrapolada para nível, preço ou combinação fora da tarefa, e nunca lida como receita ou venda provada.
 - Decisão final cruzada com o custo de entregar cada nível escolhido e com teste real de compra ou uso antes de qualquer perfil virar oferta, plano ou preço público.
 - Registro do resultado: NÃO executado e sem coleta até 30/12/2026. Quando rodar, atributos, níveis, proibições, tarefas, perfil, tamanho da amostra, utilidades parciais, importâncias relativas, simulações dentro dos níveis testados e decisão tomada serão anotados nesta seção; até lá nenhuma utilidade, importância ou preferência é afirmada.
+
+## ESP-01 Produto: priorização MoSCoW por prazo fixo (passada de 31/12/2026)
+
+Prazo que manda nesta classificação: o marco fechado já citado neste documento é a obrigatoriedade do teto em 01/03/2027, com adesão antecipada antes dela, janela em que quem recebe Pix fora do horário comercial precisa explicar saldo retido e hora de liberação sem errar a janela. A data é o marco declarado do produto, não promessa a cliente nomeado, e nenhum requisito abaixo inventa usuário, demanda, métrica ou preço. Fonte: Agile Business Consortium, What is MoSCoW Prioritization.
+
+Must Have, só o que sem ele a entrega perde o sentido ou fica ilegal, insegura ou inviável, somando no máximo sessenta por cento do esforço da janela:
+- cálculo de disponível agora, retido e liberação pela Resolução BCB nº 639, igual na API, na CLI e na demonstração, porque número diferente por canal destrói a explicação ao cliente e o sentido do núcleo único.
+- janela fundida de sexta à noite até segunda de manhã, com feriado empurrando a liberação, porque separar janela colada libera saldo antes da hora e quebra a regra.
+- saldo anterior nunca contado como consumo do teto, e nenhum dado pessoal persistido, porque contar saldo velho retém dinheiro indevidamente; guardar dado pessoal cria risco sem função.
+
+Should Have, importante e esperado, mas a entrega ainda se sustenta sem ele se a janela apertar:
+- feriado local por parâmetro e limite personalizado declarado no cálculo, porque ajusta o cálculo à praça e ao cliente, sem bloquear o teto padrão.
+- fonte, data de conferência e frescor da regra em cada resultado, porque prova de onde veio o número, embora o cálculo já esteja certo.
+
+Could Have, desejável e primeiro a sair, reservado em torno de vinte por cento do esforço como contingência da janela:
+- eventos de liberação assinados para o sistema do cliente, porque avisa a liberação sem consulta repetida, entra se sobrar janela.
+- simulação de pagamento antes de valer para o cliente, porque ajuda a testar cenário, dispensável para o cálculo vigente.
+
+Won't Have this time, fora desta entrega com exclusão registrada para não voltar de forma informal:
+- execução ou agendamento do Pix pelo produto: exclusão registrada: calcular teto não é movimentar dinheiro, e misturar os dois muda o risco.
+- consulta de saldo real em instituição financeira: exclusão registrada: saldo real pede integração bancária fora desta entrega.
+
+Na corrida até 01/03/2027, eventos assinados e simulação cedem antes de janela fundida e núcleo único: escopo encolhe, a obrigatoriedade não se move. Troca de categoria só com registro aqui, datado e justificado.
