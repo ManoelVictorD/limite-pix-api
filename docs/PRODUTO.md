@@ -211,3 +211,21 @@ Won't Have this time, fora desta entrega com exclusão registrada para não volt
 - consulta de saldo real em instituição financeira: exclusão registrada: saldo real pede integração bancária fora desta entrega.
 
 Na corrida até 01/03/2027, eventos assinados e simulação cedem antes de janela fundida e núcleo único: escopo encolhe, a obrigatoriedade não se move. Troca de categoria só com registro aqui, datado e justificado.
+
+## ESP-01 Produto: pontuação RICE e OKR (passada de 01/01/2027)
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| exemplos de integração por linguagem para quem chama a API | 700 | 1 | 90% | 1 | 630 | exemplo pronto encurta a integração de fintech e de sistema de caixa |
+| simulação de pagamento antes de valer para o cliente | 650 | 2 | 90% | 2 | 585 | testar cenário antes da obrigatoriedade evita surpresa em março de 2027 |
+| eventos de liberação assinados para o sistema do cliente | 500 | 3 | 80% | 3 | 400 | avisar a liberação sem consulta repetida muda a experiência de quem espera o saldo |
+| resposta de erro com a janela calculada para depuração | 380 | 1 | 90% | 1 | 342 | erro que mostra a janela acelera o suporte de quem integrou |
+| feriado local por parâmetro com calendário municipal curado | 420 | 2 | 60% | 3 | 168 | feriado da praça empurra liberação e hoje depende de quem chama declarar |
+
+Ordenação resultante: 1º exemplos de integração por linguagem para quem chama a API (630); 2º simulação de pagamento antes de valer para o cliente (585); 3º eventos de liberação assinados para o sistema do cliente (400); 4º resposta de erro com a janela calculada para depuração (342); 5º feriado local por parâmetro com calendário municipal curado (168). Limiar de corte deste ciclo: RICE de pelo menos 371; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+OKR do ciclo. Objetivo: Quem recebe Pix fora do horário comercial explicando saldo retido e hora de liberação com o mesmo número na API, na CLI e na demonstração.
+Resultados-chave: (1) linha de base hoje, cálculo por janela fundida com feriados e limite personalizado entregue, sem eventos de liberação assinados; meta, eventos assinados entregues ou registrados como fora do ciclo com a razão escrita, antes da obrigatoriedade de 01/03/2027. (2) linha de base hoje, nenhuma contagem publicada de casos de janela conferidos; meta, contagem publicada cobrindo sexta à noite até segunda de manhã, feriado empurrando liberação e saldo anterior fora do consumo do teto, 100% iguais nos três canais. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as duas primeiras da ordenação entregues com CI verde e nenhum dado pessoal persistido.
+Sem telemetria de chamadas hoje, o OKR mede cálculo provado e igualdade entre canais, nunca volume de Pix inventado.
